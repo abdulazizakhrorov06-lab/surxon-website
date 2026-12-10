@@ -353,6 +353,31 @@ a, button, .choice span { -webkit-tap-highlight-color: transparent; }
   .hero img.bg, .btn-red::after { animation: none !important; }
   .brand-mark { transform: none !important; }
 }
+/* ---------- desktop upgrades ---------- */
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none; }
+.progress i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--blue), #6cc0f3 45%, var(--red)); }
+.hero-arcs { position: absolute; right: -10px; top: 50%; width: 470px; aspect-ratio: 1; margin-top: -270px; opacity: .17; pointer-events: none; z-index: 0; translate: calc(var(--mx, 0) * -18px) calc(var(--my, 0) * -14px); transition: translate .5s ease-out; }
+.hero-arcs svg { width: 100%; height: 100%; animation: spin 60s linear infinite; }
+.hero-arcs .ha-d { transform-origin: 0 0; animation: spin 38s linear infinite reverse; }
+.hero .wrap { position: relative; z-index: 1; }
+.seal { translate: calc(var(--mx, 0) * 12px) calc(var(--my, 0) * 10px); transition: translate .5s ease-out; }
+.hero img.bg { translate: 0 var(--py, 0px); }
+@media (max-width: 1060px) { .hero-arcs { display: none; } }
+.tilt { transform-style: preserve-3d; will-change: transform; }
+.tilt::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.55), transparent 45%); mix-blend-mode: soft-light; z-index: 3; }
+.paycard.tilt { position: relative; }
+.tilt.on::before { opacity: 1; }
+.benefit, .article { position: relative; }
+.spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(300px circle at var(--sx, 50%) var(--sy, 50%), rgba(31,143,216,.13), transparent 60%); }
+.spot:hover::after { opacity: 1; }
+.wrd { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .06em; margin-bottom: -.06em; }
+.wrd > span { display: inline-block; transform: translateY(105%); transition: transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 70ms); }
+h2.words-in .wrd > span { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-arcs svg, .hero-arcs .ha-d { animation: none !important; }
+  .wrd > span { transform: none !important; transition: none !important; }
+  .hero img.bg, .seal, .hero-arcs { translate: none !important; }
+}
 .mobile-apply { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(13,34,64,.08); padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); gap: 10px; }
 .mobile-apply .btn { flex: 1; }
 @media (max-width: 560px) { .mobile-apply { display: flex; } .legal { padding-bottom: 92px; } }
@@ -366,6 +391,7 @@ a, button, .choice span { -webkit-tap-highlight-color: transparent; }
 </svg>
 
 <header class="topbar">
+  <div class="progress" aria-hidden="true"><i></i></div>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Surxon LLC home"><svg class="logo" viewBox="-130 -112 260 224" role="img" aria-label="Surxon LLC"><defs><mask id="cH" maskUnits="userSpaceOnUse" x="-130" y="-112" width="260" height="224"><rect x="-130" y="-112" width="260" height="224" fill="#fff"/><rect x="-130" y="-27" width="260" height="54" fill="#000"/></mask><mask id="bH" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200"><circle r="100" fill="#fff"/><circle cx="10.3" r="95.3" fill="#000"/></mask><mask id="dH" maskUnits="userSpaceOnUse" x="-78" y="-78" width="156" height="156"><circle r="78" fill="#fff"/><circle cx="-7.45" r="74.45" fill="#000"/></mask></defs><g mask="url(#cH)"><g class="arc-b" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".6s" begin="0.15s" fill="freeze"/><animateTransform class="arc-intro" attributeName="transform" type="rotate" values="-220;0" dur="1.5s" begin="0.15s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".16 .84 .24 1"/><animateTransform class="arc-spin" attributeName="transform" type="rotate" values="0;360" dur="1s" begin="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .2 1" additive="sum"/><g transform="rotate(-14)"><rect x="-100" y="-100" width="200" height="200" fill="#2f9ae0" mask="url(#bH)"/></g></g><g class="arc-d" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".6s" begin="0.15s" fill="freeze"/><animateTransform class="arc-intro" attributeName="transform" type="rotate" values="200;0" dur="1.5s" begin="0.15s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".16 .84 .24 1"/><animateTransform class="arc-spin" attributeName="transform" type="rotate" values="0;-360" dur="1s" begin="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .2 1" additive="sum"/><g transform="rotate(8)"><rect x="-78" y="-78" width="156" height="156" fill="#3a3a3f" mask="url(#dH)"/></g></g></g><text x="0" y="14" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="39" textLength="246" lengthAdjust="spacingAndGlyphs" fill="#111111">SURXON LLC</text></svg></a>
     <nav class="nav" aria-label="Main">
@@ -414,6 +440,7 @@ a, button, .choice span { -webkit-tap-highlight-color: transparent; }
           <span><svg width="18" height="18"><use href="#chkw"/></svg>Clean MVR</span>
         </div>
       </div>
+      <div class="hero-arcs" aria-hidden="true"><svg viewBox="-110 -110 220 220"><defs><mask id="hb" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200"><circle r="100" fill="#fff"/><circle cx="10.3" r="95.3" fill="#000"/></mask><mask id="hd" maskUnits="userSpaceOnUse" x="-78" y="-78" width="156" height="156"><circle r="78" fill="#fff"/><circle cx="-7.45" r="74.45" fill="#000"/></mask></defs><g class="ha-b"><g transform="rotate(-14)"><rect x="-100" y="-100" width="200" height="200" fill="#4fb0ee" mask="url(#hb)"/></g></g><g class="ha-d"><g transform="rotate(8)"><rect x="-78" y="-78" width="156" height="156" fill="#ffffff" mask="url(#hd)"/></g></g></svg></div>
       <div class="seal" aria-hidden="true">
         <svg class="ring" viewBox="0 0 168 168"><defs><path id="ringPath" d="M84,84 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0"/></defs><circle cx="84" cy="84" r="82" fill="rgba(13,34,64,.55)" stroke="rgba(255,255,255,.35)" stroke-width="2"/><text fill="#ffffff" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="13" letter-spacing="2"><textPath href="#ringPath" textLength="408" lengthAdjust="spacing">PAID WEEKLY • CDL-A • OTR DRY VAN • 48 STATES •</textPath></text></svg>
         <div class="seal-core"><div><b>NOW</b><small>HIRING</small></div></div>
@@ -423,7 +450,7 @@ a, button, .choice span { -webkit-tap-highlight-color: transparent; }
 
   <section id="pay" class="pay" aria-label="Driver pay">
     <div class="wrap pay-grid">
-      <article class="paycard">
+      <article class="paycard tilt">
         <span class="sticker" aria-hidden="true">SOLO OTR</span>
         <div class="paycard-top"><h3>Solo driver</h3><span class="pill">1099 · paid weekly</span></div>
         <div class="options">
@@ -438,7 +465,7 @@ a, button, .choice span { -webkit-tap-highlight-color: transparent; }
         </ul>
         <a class="btn btn-red" href="#apply" data-pick="Solo">Apply for solo</a>
       </article>
-      <article class="paycard team">
+      <article class="paycard team tilt">
         <span class="sticker" aria-hidden="true">TEAM OTR</span>
         <div class="paycard-top"><h3>Team drivers</h3><span class="pill">1099 · paid weekly</span></div>
         <div class="options">
@@ -870,6 +897,49 @@ const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxfav-PUwmQFhK06h
     if (/^(\d)\1{9}$/.test(d) || d === "2345678901" || (ex === "555" && /^01/.test(d.slice(6))) || area === "555")
       return "That isn't a real phone number. Please check it.";
     return "";
+  }
+
+  // desktop upgrades
+  const still3 = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const prog = document.querySelector(".progress i"), hero = document.querySelector(".hero");
+  let tk = false;
+  const onScroll3 = () => { if (tk) return; tk = true; requestAnimationFrame(() => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (prog) prog.style.setProperty("--p", max > 0 ? (scrollY / max).toFixed(4) : 0);
+    if (hero && !still3 && scrollY < innerHeight * 1.2) hero.style.setProperty("--py", (scrollY * 0.28).toFixed(1) + "px");
+    tk = false; }); };
+  addEventListener("scroll", onScroll3, { passive: true }); onScroll3();
+  if (!still3) {
+    document.querySelectorAll("h2").forEach((h) => {
+      const walk = (node) => { [...node.childNodes].forEach((c) => {
+        if (c.nodeType === 3 && c.textContent.trim()) {
+          const frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach((w) => { if (!w) return; if (/^\s+$/.test(w)) { frag.append(w); return; }
+            const o = document.createElement("span"); o.className = "wrd"; const i = document.createElement("span"); i.textContent = w; o.append(i); frag.append(o); });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1) walk(c); }); };
+      walk(h);
+      h.querySelectorAll(".wrd > span").forEach((sp, i) => sp.style.setProperty("--i", i));
+      h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim());
+    });
+    if ("IntersectionObserver" in window) {
+      const hio = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("words-in"); hio.unobserve(en.target); } }), { threshold: 0.3 });
+      document.querySelectorAll("h2").forEach((h) => { if (h.getBoundingClientRect().top < innerHeight * 0.9) h.classList.add("words-in"); else hio.observe(h); });
+    } else document.querySelectorAll("h2").forEach((h) => h.classList.add("words-in"));
+  }
+  if (fine && !still3) {
+    if (hero) hero.addEventListener("mousemove", (e) => { const r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3)); hero.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3)); });
+    document.querySelectorAll(".tilt").forEach((c) => {
+      c.addEventListener("mousemove", (e) => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.classList.add("on"); c.style.setProperty("--gx", (x * 100) + "%"); c.style.setProperty("--gy", (y * 100) + "%");
+        c.style.transition = "transform .08s linear, box-shadow .25s";
+        c.style.transform = `perspective(900px) rotateX(${((0.5 - y) * 7).toFixed(2)}deg) rotateY(${((x - 0.5) * 9).toFixed(2)}deg) translateY(-4px)`; });
+      c.addEventListener("mouseleave", () => { c.classList.remove("on"); c.style.transition = "transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .25s"; c.style.transform = ""; });
+    });
+    document.querySelectorAll(".benefit, .article").forEach((c) => { c.classList.add("spot");
+      c.addEventListener("mousemove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--sx", (e.clientX - r.left) + "px"); c.style.setProperty("--sy", (e.clientY - r.top) + "px"); }); });
   }
 
   // brand animations
