@@ -338,6 +338,21 @@ a, button, .choice span { -webkit-tap-highlight-color: transparent; }
   .mobile-apply.away { transform: translateY(110%); }
   .mobile-apply .btn { min-height: 50px; font-size: 1.02rem; }
 }
+/* ---------- brand animations ---------- */
+.brand { cursor: pointer; }
+.has-mark { position: relative; overflow: hidden; isolation: isolate; }
+.brand-mark { position: absolute; z-index: -1; width: min(720px, 120vw); aspect-ratio: 1; right: max(-260px, -30vw); top: -120px; opacity: .08; pointer-events: none; transform: rotate(calc(var(--spin, 0) * 1deg)); will-change: transform; }
+#apply .brand-mark { right: auto; left: max(-300px, -40vw); top: auto; bottom: -220px; opacity: .06; transform: rotate(calc(var(--spin, 0) * -1deg)); }
+.hero img.bg { animation: kenburns 16s cubic-bezier(.2,.6,.2,1) both; transform-origin: 70% 60%; }
+@keyframes kenburns { from { transform: scale(1.14); } to { transform: scale(1); } }
+.btn-red { position: relative; overflow: hidden; isolation: isolate; }
+.btn-red::after { content: ""; position: absolute; inset: -2px auto -2px -60%; width: 45%; z-index: -1; background: linear-gradient(100deg, transparent, rgba(255,255,255,.38), transparent); transform: skewX(-18deg); animation: shine 5.5s ease-in-out 1.8s infinite; }
+@keyframes shine { 0% { left: -60%; } 22%, 100% { left: 130%; } }
+.opt-box b { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  .hero img.bg, .btn-red::after { animation: none !important; }
+  .brand-mark { transform: none !important; }
+}
 .mobile-apply { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(13,34,64,.08); padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); gap: 10px; }
 .mobile-apply .btn { flex: 1; }
 @media (max-width: 560px) { .mobile-apply { display: flex; } .legal { padding-bottom: 92px; } }
@@ -352,7 +367,7 @@ a, button, .choice span { -webkit-tap-highlight-color: transparent; }
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Surxon LLC home"><svg class="logo" viewBox="-130 -112 260 224" role="img" aria-label="Surxon LLC"><defs><mask id="cH" maskUnits="userSpaceOnUse" x="-130" y="-112" width="260" height="224"><rect x="-130" y="-112" width="260" height="224" fill="#fff"/><rect x="-130" y="-27" width="260" height="54" fill="#000"/></mask><mask id="bH" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200"><circle r="100" fill="#fff"/><circle cx="10.3" r="95.3" fill="#000"/></mask><mask id="dH" maskUnits="userSpaceOnUse" x="-78" y="-78" width="156" height="156"><circle r="78" fill="#fff"/><circle cx="-7.45" r="74.45" fill="#000"/></mask></defs><g mask="url(#cH)"><g transform="rotate(-14)"><rect x="-100" y="-100" width="200" height="200" fill="#2f9ae0" mask="url(#bH)"/></g><g transform="rotate(8)"><rect x="-78" y="-78" width="156" height="156" fill="#3a3a3f" mask="url(#dH)"/></g></g><text x="0" y="14" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="39" textLength="246" lengthAdjust="spacingAndGlyphs" fill="#111111">SURXON LLC</text></svg></a>
+    <a class="brand" href="#top" aria-label="Surxon LLC home"><svg class="logo" viewBox="-130 -112 260 224" role="img" aria-label="Surxon LLC"><defs><mask id="cH" maskUnits="userSpaceOnUse" x="-130" y="-112" width="260" height="224"><rect x="-130" y="-112" width="260" height="224" fill="#fff"/><rect x="-130" y="-27" width="260" height="54" fill="#000"/></mask><mask id="bH" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200"><circle r="100" fill="#fff"/><circle cx="10.3" r="95.3" fill="#000"/></mask><mask id="dH" maskUnits="userSpaceOnUse" x="-78" y="-78" width="156" height="156"><circle r="78" fill="#fff"/><circle cx="-7.45" r="74.45" fill="#000"/></mask></defs><g mask="url(#cH)"><g class="arc-b" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".6s" begin="0.15s" fill="freeze"/><animateTransform class="arc-intro" attributeName="transform" type="rotate" values="-220;0" dur="1.5s" begin="0.15s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".16 .84 .24 1"/><animateTransform class="arc-spin" attributeName="transform" type="rotate" values="0;360" dur="1s" begin="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .2 1" additive="sum"/><g transform="rotate(-14)"><rect x="-100" y="-100" width="200" height="200" fill="#2f9ae0" mask="url(#bH)"/></g></g><g class="arc-d" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".6s" begin="0.15s" fill="freeze"/><animateTransform class="arc-intro" attributeName="transform" type="rotate" values="200;0" dur="1.5s" begin="0.15s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".16 .84 .24 1"/><animateTransform class="arc-spin" attributeName="transform" type="rotate" values="0;-360" dur="1s" begin="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .2 1" additive="sum"/><g transform="rotate(8)"><rect x="-78" y="-78" width="156" height="156" fill="#3a3a3f" mask="url(#dH)"/></g></g></g><text x="0" y="14" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="39" textLength="246" lengthAdjust="spacingAndGlyphs" fill="#111111">SURXON LLC</text></svg></a>
     <nav class="nav" aria-label="Main">
       <a href="#pay">Pay</a>
       <a href="#benefits">Why Surxon</a>
@@ -412,7 +427,7 @@ a, button, .choice span { -webkit-tap-highlight-color: transparent; }
         <span class="sticker" aria-hidden="true">SOLO OTR</span>
         <div class="paycard-top"><h3>Solo driver</h3><span class="pill">1099 · paid weekly</span></div>
         <div class="options">
-          <div class="opt-box"><b>$0.85</b><span>per mile</span></div>
+          <div class="opt-box"><b data-money="0.85">$0.85</b><span>per mile</span></div>
           <div class="or">OR</div>
           <div class="opt-box"><b>32%</b><span>of the load's gross</span></div>
         </div>
@@ -427,7 +442,7 @@ a, button, .choice span { -webkit-tap-highlight-color: transparent; }
         <span class="sticker" aria-hidden="true">TEAM OTR</span>
         <div class="paycard-top"><h3>Team drivers</h3><span class="pill">1099 · paid weekly</span></div>
         <div class="options">
-          <div class="opt-box"><b>$1.10</b><span>per truck mile, split</span></div>
+          <div class="opt-box"><b data-money="1.10">$1.10</b><span>per truck mile, split</span></div>
           <div class="or">OR</div>
           <div class="opt-box"><b>$3,000+</b><span>fixed $3,000–3,200 per driver, weekly</span></div>
         </div>
@@ -445,7 +460,8 @@ a, button, .choice span { -webkit-tap-highlight-color: transparent; }
     </div></div>
   </section>
 
-  <section id="benefits" class="section" aria-labelledby="benefits-title">
+  <section id="benefits" class="section has-mark" aria-labelledby="benefits-title">
+    <svg class="brand-mark" viewBox="-110 -110 220 220" aria-hidden="true"><defs><mask id="wc1" maskUnits="userSpaceOnUse" x="-110" y="-110" width="220" height="220"><rect x="-110" y="-110" width="220" height="220" fill="#fff"/><rect x="-110" y="-27" width="220" height="54" fill="#000"/></mask><mask id="wb1" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200"><circle r="100" fill="#fff"/><circle cx="10.3" r="95.3" fill="#000"/></mask><mask id="wd1" maskUnits="userSpaceOnUse" x="-78" y="-78" width="156" height="156"><circle r="78" fill="#fff"/><circle cx="-7.45" r="74.45" fill="#000"/></mask></defs><g mask="url(#wc1)"><g transform="rotate(-14)"><rect x="-100" y="-100" width="200" height="200" fill="#2f9ae0" mask="url(#wb1)"/></g><g transform="rotate(8)"><rect x="-78" y="-78" width="156" height="156" fill="#3a3a3f" mask="url(#wd1)"/></g></g></svg>
     <div class="wrap">
       <div class="head center">
         <p class="kicker">Why Surxon</p>
@@ -554,7 +570,8 @@ a, button, .choice span { -webkit-tap-highlight-color: transparent; }
     </div>
   </section>
 
-  <section id="apply" class="section" aria-labelledby="apply-title">
+  <section id="apply" class="section has-mark" aria-labelledby="apply-title">
+    <svg class="brand-mark" viewBox="-110 -110 220 220" aria-hidden="true"><defs><mask id="wc2" maskUnits="userSpaceOnUse" x="-110" y="-110" width="220" height="220"><rect x="-110" y="-110" width="220" height="220" fill="#fff"/><rect x="-110" y="-27" width="220" height="54" fill="#000"/></mask><mask id="wb2" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200"><circle r="100" fill="#fff"/><circle cx="10.3" r="95.3" fill="#000"/></mask><mask id="wd2" maskUnits="userSpaceOnUse" x="-78" y="-78" width="156" height="156"><circle r="78" fill="#fff"/><circle cx="-7.45" r="74.45" fill="#000"/></mask></defs><g mask="url(#wc2)"><g transform="rotate(-14)"><rect x="-100" y="-100" width="200" height="200" fill="#2f9ae0" mask="url(#wb2)"/></g><g transform="rotate(8)"><rect x="-78" y="-78" width="156" height="156" fill="#3a3a3f" mask="url(#wd2)"/></g></g></svg>
     <div class="wrap apply-grid">
       <div class="aside">
         <div class="head" style="margin-bottom:0">
@@ -748,7 +765,7 @@ a, button, .choice span { -webkit-tap-highlight-color: transparent; }
 <footer>
   <div class="wrap foot">
     <div>
-      <span class="foot-logo"><svg class="logo" viewBox="-130 -112 260 224" role="img" aria-label="Surxon LLC"><defs><mask id="cF" maskUnits="userSpaceOnUse" x="-130" y="-112" width="260" height="224"><rect x="-130" y="-112" width="260" height="224" fill="#fff"/><rect x="-130" y="-27" width="260" height="54" fill="#000"/></mask><mask id="bF" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200"><circle r="100" fill="#fff"/><circle cx="10.3" r="95.3" fill="#000"/></mask><mask id="dF" maskUnits="userSpaceOnUse" x="-78" y="-78" width="156" height="156"><circle r="78" fill="#fff"/><circle cx="-7.45" r="74.45" fill="#000"/></mask></defs><g mask="url(#cF)"><g transform="rotate(-14)"><rect x="-100" y="-100" width="200" height="200" fill="#2f9ae0" mask="url(#bF)"/></g><g transform="rotate(8)"><rect x="-78" y="-78" width="156" height="156" fill="#3a3a3f" mask="url(#dF)"/></g></g><text x="0" y="14" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="39" textLength="246" lengthAdjust="spacingAndGlyphs" fill="#111111">SURXON LLC</text></svg></span>
+      <span class="foot-logo"><svg class="logo" viewBox="-130 -112 260 224" role="img" aria-label="Surxon LLC"><defs><mask id="cF" maskUnits="userSpaceOnUse" x="-130" y="-112" width="260" height="224"><rect x="-130" y="-112" width="260" height="224" fill="#fff"/><rect x="-130" y="-27" width="260" height="54" fill="#000"/></mask><mask id="bF" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200"><circle r="100" fill="#fff"/><circle cx="10.3" r="95.3" fill="#000"/></mask><mask id="dF" maskUnits="userSpaceOnUse" x="-78" y="-78" width="156" height="156"><circle r="78" fill="#fff"/><circle cx="-7.45" r="74.45" fill="#000"/></mask></defs><g mask="url(#cF)"><g class="arc-b" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".6s" begin="0.15s" fill="freeze"/><animateTransform class="arc-intro" attributeName="transform" type="rotate" values="-220;0" dur="1.5s" begin="0.15s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".16 .84 .24 1"/><animateTransform class="arc-spin" attributeName="transform" type="rotate" values="0;360" dur="1s" begin="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .2 1" additive="sum"/><g transform="rotate(-14)"><rect x="-100" y="-100" width="200" height="200" fill="#2f9ae0" mask="url(#bF)"/></g></g><g class="arc-d" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".6s" begin="0.15s" fill="freeze"/><animateTransform class="arc-intro" attributeName="transform" type="rotate" values="200;0" dur="1.5s" begin="0.15s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".16 .84 .24 1"/><animateTransform class="arc-spin" attributeName="transform" type="rotate" values="0;-360" dur="1s" begin="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .2 1" additive="sum"/><g transform="rotate(8)"><rect x="-78" y="-78" width="156" height="156" fill="#3a3a3f" mask="url(#dF)"/></g></g></g><text x="0" y="14" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="39" textLength="246" lengthAdjust="spacingAndGlyphs" fill="#111111">SURXON LLC</text></svg></span>
       <p>OTR dry van carrier based in the Pittsburgh, PA area, hauling freight across all 48 states.</p>
     </div>
     <div>
@@ -853,6 +870,33 @@ const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxfav-PUwmQFhK06h
     if (/^(\d)\1{9}$/.test(d) || d === "2345678901" || (ex === "555" && /^01/.test(d.slice(6))) || area === "555")
       return "That isn't a real phone number. Please check it.";
     return "";
+  }
+
+  // brand animations
+  const still2 = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("svg.logo").forEach((svg) => {
+    if (still2) { svg.querySelectorAll("animate, animateTransform").forEach((a) => a.remove()); svg.querySelectorAll(".arc-b, .arc-d").forEach((g) => g.setAttribute("opacity", "1")); return; }
+    let busy = false;
+    const spin = () => { if (busy) return; busy = true; svg.querySelectorAll(".arc-spin").forEach((a) => { try { a.beginElement(); } catch (_) {} }); setTimeout(() => busy = false, 1100); };
+    const host = svg.closest("a, span") || svg;
+    host.addEventListener("mouseenter", spin); host.addEventListener("touchstart", spin, { passive: true });
+  });
+  if (!still2) {
+    const marks = document.querySelectorAll(".brand-mark");
+    let ticking = false;
+    const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { marks.forEach((m) => { const r = m.parentElement.getBoundingClientRect(); m.style.setProperty("--spin", ((innerHeight - r.top) * 0.06).toFixed(2)); }); ticking = false; }); };
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
+  if ("IntersectionObserver" in window) {
+    const mio = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (!en.isIntersecting) return; mio.unobserve(en.target);
+      const el = en.target, end = Number(el.dataset.money);
+      if (still2) return;
+      const t0 = performance.now();
+      const step = (t) => { const k = Math.min(1, (t - t0) / 1300); el.textContent = "$" + (end * (1 - Math.pow(1 - k, 3))).toFixed(2); if (k < 1) requestAnimationFrame(step); };
+      el.textContent = "$0.00"; requestAnimationFrame(step);
+    }), { threshold: 0.6 });
+    document.querySelectorAll("[data-money]").forEach((el) => mio.observe(el));
   }
 
   // phone menu
