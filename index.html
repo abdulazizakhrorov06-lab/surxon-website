@@ -386,6 +386,29 @@ h2.words-in .wrd > span { transform: none; }
 .seal-core::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 3px solid #ff3b43; animation: sealpulse 2.2s ease-out infinite; pointer-events: none; }
 @keyframes sealpulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.45); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .seal-core::after { animation: none; opacity: 0; } }
+/* thank-you call card */
+.callcard { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; width: 100%; margin-top: 6px; padding: 20px; border-radius: 14px; background: linear-gradient(135deg, #0d2240, #17365f); color: #fff; }
+.cc-phone { width: 128px; height: 220px; border-radius: 24px; background: #05101f; padding: 7px; box-shadow: 0 12px 30px rgba(0,0,0,.35), inset 0 0 0 2px #2a3d5c; animation: ccshake 2.4s ease-in-out infinite; }
+.cc-screen { height: 100%; border-radius: 18px; background: linear-gradient(180deg, #1c4d80, #0b1c33); display: grid; justify-items: center; align-content: center; gap: 4px; text-align: center; padding: 8px; }
+.cc-screen small { font-size: .62rem; opacity: .75; letter-spacing: .06em; }
+.cc-screen b { font-size: .78rem; line-height: 1.15; }
+.cc-screen > span:not(.cc-avatar) { font-size: .66rem; opacity: .85; }
+.cc-avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; margin: 6px 0 4px; position: relative; }
+.cc-avatar::before, .cc-avatar::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #6cc0f3; animation: ccring 1.6s ease-out infinite; }
+.cc-avatar::after { animation-delay: .8s; }
+.cc-btns { display: flex; gap: 26px; margin-top: 14px; }
+.cc-btns i { width: 24px; height: 24px; border-radius: 50%; display: block; }
+.cc-btns .no { background: #e5484d; } .cc-btns .yes { background: #30a46c; animation: ccpulse 1.2s ease-in-out infinite; }
+.cc-kicker { color: #9fd3f7 !important; font-weight: 700; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; margin: 0; }
+.cc-num { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 6vw, 2.1rem); color: #fff !important; margin: 2px 0 4px; letter-spacing: .01em; }
+.cc-note { color: rgba(255,255,255,.8) !important; font-size: .95rem; margin: 0 0 12px; }
+.btn-navy { background: #fff; color: var(--navy); }
+.btn-navy:hover { background: #e8f2fb; }
+@keyframes ccshake { 0%, 60%, 100% { transform: rotate(0); } 64% { transform: rotate(-4deg); } 68% { transform: rotate(4deg); } 72% { transform: rotate(-4deg); } 76% { transform: rotate(4deg); } 80% { transform: rotate(0); } }
+@keyframes ccring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes ccpulse { 50% { transform: scale(1.18); box-shadow: 0 0 0 6px rgba(48,164,108,.3); } }
+@media (max-width: 560px) { .callcard { grid-template-columns: 1fr; justify-items: center; text-align: center; } .cc-save { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .cc-phone, .cc-avatar::before, .cc-avatar::after, .cc-btns .yes { animation: none !important; } }
 .mobile-apply { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(13,34,64,.08); padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); gap: 10px; }
 .mobile-apply .btn { flex: 1; }
 @media (max-width: 560px) { .mobile-apply { display: flex; } .legal { padding-bottom: 92px; } }
@@ -671,7 +694,23 @@ h2.words-in .wrd > span { transform: none; }
             </div>
           </fieldset>
           <div class="field" id="partnerField" hidden><label for="a-partner">Partner's name and phone <span class="optl">(optional)</span></label><input id="a-partner" name="partner_name" type="text"></div>
-          <div class="field"><label for="a-notes">Anything else? <span class="optl">(best time to call, questions)</span></label><textarea id="a-notes" name="notes"></textarea></div>
+          <fieldset>
+            <legend>Best time to call you <span class="optl">(your time)</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="best_time" value="Morning" id="a-bt-m"><span>🌅 Morning</span></label>
+              <label class="choice"><input type="radio" name="best_time" value="Afternoon" id="a-bt-a"><span>☀️ Afternoon</span></label>
+              <label class="choice"><input type="radio" name="best_time" value="Evening" id="a-bt-e"><span>🌙 Evening</span></label>
+              <label class="choice"><input type="radio" name="best_time" value="Anytime" id="a-bt-x"><span>Anytime</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>How should we reach you first?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="contact_pref" value="Text first" id="a-cp-t"><span>💬 Text me first</span></label>
+              <label class="choice"><input type="radio" name="contact_pref" value="Call" id="a-cp-c"><span>📞 Just call</span></label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="a-notes">Anything else? <span class="optl">(questions)</span></label><textarea id="a-notes" name="notes"></textarea></div>
           <div class="hp" aria-hidden="true"><label for="a-company">Company</label><input id="a-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
           <label class="consent" for="a-consent"><input id="a-consent" name="consent" type="checkbox" data-check="Please check the box so our recruiter can call you."><span>Yes, a Surxon recruiter can call or text me about this job.</span></label>
           <div class="submit-row"><button class="btn btn-red" type="submit">Submit application</button><p class="form-msg" role="status" aria-live="polite"></p></div>
@@ -679,7 +718,24 @@ h2.words-in .wrd > span { transform: none; }
         <div class="thanks" hidden>
           <p class="kicker">Application received</p>
           <h3>Thanks, <span class="thanks-name">driver</span>!</h3>
-          <p>A Surxon recruiter will call you soon. To talk sooner, call or text (412) 228-0152.</p>
+          <p>A Surxon recruiter will reach you <b class="thanks-when">soon</b>.</p>
+          <div class="callcard">
+            <div class="cc-phone" aria-hidden="true">
+              <div class="cc-screen">
+                <small>Incoming call</small>
+                <span class="cc-avatar"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
+                <b>Surxon Recruiting</b>
+                <span>(412) 228-0152</span>
+                <div class="cc-btns"><i class="no"></i><i class="yes"></i></div>
+              </div>
+            </div>
+            <div class="cc-text">
+              <p class="cc-kicker">Save our number so you know it's us</p>
+              <p class="cc-num">(412) 228-0152</p>
+              <p class="cc-note">We call or text from this number only. Please pick up. Your job offer is waiting.</p>
+              <a class="btn btn-navy cc-save" href="#" download="Surxon-Recruiting.vcf">Save to contacts</a>
+            </div>
+          </div>
         </div>
       </form>
     </div>
@@ -950,6 +1006,12 @@ const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxfav-PUwmQFhK06h
       c.addEventListener("mousemove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--sx", (e.clientX - r.left) + "px"); c.style.setProperty("--sy", (e.clientY - r.top) + "px"); }); });
   }
 
+  // save-to-contacts vCard
+  document.querySelectorAll(".cc-save").forEach((a) => {
+    const v = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Surxon Recruiting\r\nORG:Surxon LLC\r\nTEL;TYPE=WORK,VOICE:+14122280152\r\nURL:https://surxonllc.com\r\nEND:VCARD\r\n";
+    a.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(v);
+  });
+
   // brand animations
   const still2 = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("svg.logo").forEach((svg) => {
@@ -1042,8 +1104,12 @@ const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxfav-PUwmQFhK06h
       if (form.id === "applyForm") {
         const pos = fd.get("position");
         if (pos === "Solo") fd.set("partner", "Prefers solo");
-        const extra = "Applying for: " + pos;
+        const bt = String(fd.get("best_time") || ""), cp = String(fd.get("contact_pref") || "");
+        const extra = ["Applying for: " + pos, bt && "Best time: " + bt, cp && "Contact: " + cp].filter(Boolean).join(" | ");
         fd.set("notes", [extra, String(fd.get("notes") || "").trim()].filter(Boolean).join(" | "));
+        fd.delete("best_time"); fd.delete("contact_pref");
+        const whenTxt = { Morning: "this morning or the next one", Afternoon: "in the afternoon", Evening: "this evening", Anytime: "soon" }[bt] || "soon";
+        const tw = form.querySelector(".thanks-when"); if (tw) tw.textContent = (cp === "Text first" ? "by text " : "") + whenTxt;
         fd.delete("position");
       }
       fd.append("form", form.dataset.kind);
