@@ -378,6 +378,14 @@ h2.words-in .wrd > span { transform: none; }
   .wrd > span { transform: none !important; transition: none !important; }
   .hero img.bg, .seal, .hero-arcs { translate: none !important; }
 }
+/* seal: brighter */
+.seal { z-index: 3; filter: drop-shadow(0 14px 30px rgba(0,0,0,.45)); }
+.seal-core { position: relative; background: radial-gradient(circle at 35% 28%, #ff5a5f 0%, #ef2b33 42%, #c4141c 100%) !important; box-shadow: 0 0 0 4px #fff, 0 0 0 7px rgba(239,43,51,.55), 0 12px 28px rgba(0,0,0,.45) !important; text-shadow: 0 2px 4px rgba(0,0,0,.25); }
+.seal-core b { font-size: 1.75rem !important; letter-spacing: .02em; }
+.seal-core small { font-size: .7rem !important; letter-spacing: .18em !important; font-weight: 800; }
+.seal-core::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 3px solid #ff3b43; animation: sealpulse 2.2s ease-out infinite; pointer-events: none; }
+@keyframes sealpulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.45); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .seal-core::after { animation: none; opacity: 0; } }
 .mobile-apply { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(13,34,64,.08); padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); gap: 10px; }
 .mobile-apply .btn { flex: 1; }
 @media (max-width: 560px) { .mobile-apply { display: flex; } .legal { padding-bottom: 92px; } }
@@ -442,7 +450,7 @@ h2.words-in .wrd > span { transform: none; }
       </div>
       <div class="hero-arcs" aria-hidden="true"><svg viewBox="-110 -110 220 220"><defs><mask id="hb" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200"><circle r="100" fill="#fff"/><circle cx="10.3" r="95.3" fill="#000"/></mask><mask id="hd" maskUnits="userSpaceOnUse" x="-78" y="-78" width="156" height="156"><circle r="78" fill="#fff"/><circle cx="-7.45" r="74.45" fill="#000"/></mask></defs><g class="ha-b"><g transform="rotate(-14)"><rect x="-100" y="-100" width="200" height="200" fill="#4fb0ee" mask="url(#hb)"/></g></g><g class="ha-d"><g transform="rotate(8)"><rect x="-78" y="-78" width="156" height="156" fill="#ffffff" mask="url(#hd)"/></g></g></svg></div>
       <div class="seal" aria-hidden="true">
-        <svg class="ring" viewBox="0 0 168 168"><defs><path id="ringPath" d="M84,84 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0"/></defs><circle cx="84" cy="84" r="82" fill="rgba(13,34,64,.55)" stroke="rgba(255,255,255,.35)" stroke-width="2"/><text fill="#ffffff" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="13" letter-spacing="2"><textPath href="#ringPath" textLength="408" lengthAdjust="spacing">PAID WEEKLY • CDL-A • OTR DRY VAN • 48 STATES •</textPath></text></svg>
+        <svg class="ring" viewBox="0 0 168 168"><defs><path id="ringPath" d="M84,84 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0"/></defs><circle cx="84" cy="84" r="82" fill="rgba(10,26,50,.92)" stroke="#ef2b33" stroke-width="3"/><text fill="#ffffff" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="13" letter-spacing="2"><textPath href="#ringPath" textLength="408" lengthAdjust="spacing">PAID WEEKLY • CDL-A • OTR DRY VAN • 48 STATES •</textPath></text></svg>
         <div class="seal-core"><div><b>NOW</b><small>HIRING</small></div></div>
       </div>
     </div>
