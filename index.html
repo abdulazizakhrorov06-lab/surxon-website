@@ -9,6 +9,17 @@
 <title>Surxon LLC</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Surxon LLC is a Pittsburgh, PA trucking company running OTR dry van freight in all 48 states, with 24/7 dispatch. Now hiring CDL-A solo and team drivers: solo $0.85/mile or 32% of gross, team $1.10/mile or $3,000-3,200 per driver weekly. 2+ years required.">
+<!-- Meta Pixel (Surxon Website) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2613263849136436');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2613263849136436&ev=PageView&noscript=1"></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Source+Sans+3:wght@400;500;600;700&display=swap">
@@ -856,6 +867,17 @@ const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxfav-PUwmQFhK06h
       btn.disabled = true; btn.textContent = "Sending…";
       try {
         await fetch(FORM_ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(fd) });
+        try {
+          if (window.fbq && form.id === "applyForm") {
+            const exp = String(fd.get("experience") || "");
+            const job = /Team/.test(String(fd.get("notes") || "")) ? "Team" : "Solo";
+            const info = { content_name: "CDL-A " + job + " driver", content_category: "Driver application", experience: exp };
+            fbq("track", "Lead", info);
+            if (exp === "2-5 years" || exp === "5+ years") fbq("trackCustom", "QualifiedLead", info);
+          } else if (window.fbq && form.id !== "applyForm") {
+            fbq("track", "Contact", { content_name: "Shipper quote" });
+          }
+        } catch (_) {}
         form.querySelector(".thanks-name").textContent = String(fd.get("name")).trim().split(" ")[0];
         form.querySelector(".form-body").hidden = true;
         form.querySelector(".form-title").hidden = true;
