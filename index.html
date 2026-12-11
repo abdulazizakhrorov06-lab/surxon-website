@@ -487,6 +487,25 @@ h2.words-in .wrd > span { transform: none; }
 .about-promise { margin: 34px 0 0; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.2rem, 3vw, 1.6rem); color: rgba(255,255,255,.9); }
 @media (max-width: 1000px) { .about-stats { grid-template-columns: 1fr 1fr; } .as-hero { grid-column: 1 / -1; } .about-cards { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .about-glow { animation: none; } }
+/* ---------- premium chat launcher (tawk.to) ---------- */
+.chat-fab { position: fixed; right: max(24px, env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; align-items: center; gap: 12px; padding: 8px 20px 8px 8px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; background: linear-gradient(150deg, #13305a, #0a1a32); color: #fff; font: inherit; cursor: pointer; box-shadow: 0 14px 34px rgba(7,20,39,.35), inset 0 1px 0 rgba(255,255,255,.08); transform: translateY(16px); opacity: 0; pointer-events: none; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s, box-shadow .25s; }
+.chat-fab.ready { transform: none; opacity: 1; pointer-events: auto; }
+.chat-fab:hover { box-shadow: 0 18px 40px rgba(7,20,39,.45), 0 0 0 3px rgba(215,38,46,.35); }
+.chat-fab:focus-visible { outline: 3px solid #6cc0f3; outline-offset: 3px; }
+.chat-fab .cf-ico { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(150deg, #e0303a, #a3121b); box-shadow: 0 0 0 3px rgba(255,255,255,.12); }
+.chat-fab .cf-dot { position: absolute; right: -1px; bottom: -1px; width: 13px; height: 13px; border-radius: 50%; background: #94a3b8; border: 2px solid #0a1a32; }
+.chat-fab.online .cf-dot { background: #22c55e; animation: cfping 2.2s ease-out infinite; }
+@keyframes cfping { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.55); } 80%,100% { box-shadow: 0 0 0 9px rgba(34,197,94,0); } }
+.chat-fab .cf-txt { display: grid; text-align: left; line-height: 1.15; }
+.chat-fab .cf-txt b { font-family: var(--font-display); font-weight: 800; font-size: .98rem; letter-spacing: .01em; }
+.chat-fab .cf-txt span { font-size: .78rem; color: rgba(255,255,255,.68); margin-top: 2px; }
+.chat-fab .cf-badge { position: absolute; top: -4px; left: 34px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #fff; color: #a3121b; font-size: .72rem; font-weight: 800; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+@media (max-width: 560px) {
+  .chat-fab { right: max(14px, env(safe-area-inset-right, 0px)); bottom: calc(86px + env(safe-area-inset-bottom, 0px)); padding: 6px; }
+  .chat-fab .cf-txt { display: none; }
+  .chat-fab .cf-ico { width: 50px; height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) { .chat-fab, .chat-fab.online .cf-dot { transition: none; animation: none; } }
 .mobile-apply { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(13,34,64,.08); padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); gap: 10px; }
 .mobile-apply .btn { flex: 1; }
 @media (max-width: 560px) { .mobile-apply { display: flex; } .legal { padding-bottom: 92px; } }
@@ -1389,18 +1408,38 @@ const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxfav-PUwmQFhK06h
   });
 })();
 </script>
-<!--Start of Tawk.to Script (live chat)-->
+<!--Start of Tawk.to Script (live chat, custom launcher)-->
+<button type="button" class="chat-fab" id="chatFab" aria-label="Chat with a Surxon recruiter" hidden>
+  <span class="cf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><i class="cf-dot"></i></span>
+  <span class="cf-txt"><b>Talk to a recruiter</b><span id="chatFabSub">Usually replies in minutes</span></span>
+  <span class="cf-badge" id="chatFabBadge" hidden></span>
+</button>
 <script type="text/javascript">
 var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-// keep the bubble above the phone Call / Apply bar
-var tawkNarrow = window.innerWidth <= 560;
-Tawk_API.customStyle = { zIndex: 1000, visibility: {
-  desktop: { position: 'br', xOffset: tawkNarrow ? 14 : 24, yOffset: tawkNarrow ? 92 : 24 },
-  mobile:  { position: 'br', xOffset: 14, yOffset: 92 } } };
-// count chats as leads in Facebook
-Tawk_API.onChatStarted = function () { try { if (window.fbq) fbq('track', 'Contact', { content_name: 'Website live chat' }); } catch (e) {} };
-Tawk_API.onOfflineSubmit = function () { try { if (window.fbq) fbq('track', 'Lead', { content_name: 'Chat offline form' }); } catch (e) {} };
 (function () {
+  var fab = document.getElementById('chatFab'), sub = document.getElementById('chatFabSub'), badge = document.getElementById('chatFabBadge');
+  var narrow = window.innerWidth <= 560;
+  Tawk_API.customStyle = { zIndex: 1000, visibility: {
+    desktop: { position: 'br', xOffset: narrow ? 14 : 24, yOffset: narrow ? 92 : 24 },
+    mobile:  { position: 'br', xOffset: 14, yOffset: 92 } } };
+  function setStatus(st) {
+    var on = st === 'online';
+    fab.classList.toggle('online', on);
+    sub.textContent = on ? 'Online now \u00b7 replies in minutes' : 'Leave a message \u00b7 we call you back';
+  }
+  function hideBubble() { try { Tawk_API.hideWidget(); } catch (e) {} fab.hidden = false; requestAnimationFrame(function () { fab.classList.add('ready'); }); }
+  Tawk_API.onLoad = function () { hideBubble(); try { setStatus(Tawk_API.getStatus()); } catch (e) {} };
+  Tawk_API.onStatusChange = setStatus;
+  Tawk_API.onChatMinimized = hideBubble;
+  Tawk_API.onChatHidden = function () { fab.hidden = false; };
+  Tawk_API.onUnreadCountChanged = function (n) { badge.hidden = !n; badge.textContent = n > 9 ? '9+' : String(n || ''); };
+  fab.addEventListener('click', function () {
+    fab.classList.remove('ready'); fab.hidden = true;
+    try { Tawk_API.showWidget(); Tawk_API.maximize(); } catch (e) {}
+  });
+  // count chats in Facebook
+  Tawk_API.onChatStarted = function () { try { if (window.fbq) fbq('track', 'Contact', { content_name: 'Website live chat' }); } catch (e) {} };
+  Tawk_API.onOfflineSubmit = function () { try { if (window.fbq) fbq('track', 'Lead', { content_name: 'Chat offline form' }); } catch (e) {} };
   var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
   s1.async = true; s1.src = 'https://embed.tawk.to/6b1b70fa46beb443b520b20c/default';
   s1.charset = 'UTF-8'; s1.setAttribute('crossorigin', '*'); s0.parentNode.insertBefore(s1, s0);
