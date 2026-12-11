@@ -453,6 +453,40 @@ h2.words-in .wrd > span { transform: none; }
   .fw-truck { left: 3px; top: calc(var(--rp, 0) * 100%); transform: translate(-50%, -50%) rotate(90deg); transition: top .6s ease; }
 }
 @media (prefers-reduced-motion: reduce) { .fw-steps li { opacity: 1; transform: none; } }
+/* ---------- about (premium) ---------- */
+.about { position: relative; overflow: hidden; isolation: isolate; color: #fff; padding-block: clamp(70px, 9vw, 120px); background: radial-gradient(120% 80% at 85% 0%, #1d4e85 0%, #0d2240 45%, #071427 100%); }
+.about-glow { position: absolute; inset: auto -20% -40% auto; width: 720px; height: 720px; border-radius: 50%; background: radial-gradient(circle, rgba(47,154,224,.35), transparent 60%); z-index: -1; animation: glowmove 12s ease-in-out infinite alternate; }
+@keyframes glowmove { to { transform: translate(-30%, -20%); } }
+.about::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .07; background-image: linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px); background-size: 46px 46px; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); }
+.about-head { max-width: 720px; display: grid; gap: 12px; }
+.about-head .kicker { color: #9fd3f7; }
+.about-head h2 { color: #fff; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.08; }
+.about-head h2 .wrd > span { color: #fff; }
+.about-head h2 .hl, .about-head h2 .hl .wrd > span { color: #6cc0f3; }
+.about-head p:last-child { color: rgba(255,255,255,.78); font-size: 1.1rem; }
+.about-stats { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 16px; margin-top: 40px; }
+.as-card { position: relative; border-radius: 18px; padding: 24px 22px; background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(6px); display: grid; gap: 6px; align-content: end; min-height: 150px; overflow: hidden; transition: transform .3s, border-color .3s; }
+.as-card:hover { transform: translateY(-4px); border-color: rgba(108,192,243,.6); }
+.as-card b { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1; font-variant-numeric: tabular-nums; background: linear-gradient(180deg, #fff 30%, #b9defa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.as-card span { font-weight: 700; color: #fff; }
+.as-card small { color: rgba(255,255,255,.55); font-size: .78rem; }
+.as-hero { background: linear-gradient(150deg, rgba(215,38,46,.95), rgba(150,14,22,.95)); border-color: rgba(255,255,255,.2); }
+.as-hero b { font-size: clamp(3rem, 7vw, 4.4rem); background: none; color: #fff; }
+.as-hero::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; border: 18px solid rgba(255,255,255,.12); }
+.about-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.ab-card { display: flex; gap: 16px; align-items: flex-start; border-radius: 18px; padding: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); min-width: 0; }
+.ab-badge { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; color: #6cc0f3; background: rgba(47,154,224,.16); border: 1px solid rgba(108,192,243,.35); }
+.ab-verify .ab-badge { color: #4ade80; background: rgba(74,222,128,.12); border-color: rgba(74,222,128,.4); }
+.ab-k { margin: 0 0 4px; color: #9fd3f7; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.ab-v { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: #fff; }
+.ab-s { margin: 2px 0 0; color: rgba(255,255,255,.65); font-size: .92rem; overflow-wrap: anywhere; }
+.ab-ids { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--font-display); color: rgba(255,255,255,.75); font-size: .95rem; }
+.ab-ids b { color: #fff; font-size: 1.15rem; letter-spacing: .02em; }
+.ab-link { display: inline-block; margin-top: 8px; color: #4ade80; font-weight: 700; text-decoration: none; }
+.ab-link:hover { text-decoration: underline; }
+.about-promise { margin: 34px 0 0; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.2rem, 3vw, 1.6rem); color: rgba(255,255,255,.9); }
+@media (max-width: 1000px) { .about-stats { grid-template-columns: 1fr 1fr; } .as-hero { grid-column: 1 / -1; } .about-cards { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .about-glow { animation: none; } }
 .mobile-apply { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(13,34,64,.08); padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); gap: 10px; }
 .mobile-apply .btn { flex: 1; }
 @media (max-width: 560px) { .mobile-apply { display: flex; } .legal { padding-bottom: 92px; } }
@@ -473,6 +507,7 @@ h2.words-in .wrd > span { transform: none; }
       <a href="#pay">Pay</a>
         <a href="#calculator">Calculator</a>
       <a href="#benefits">Why Surxon</a>
+      <a href="#about">About</a>
       <a href="#requirements">Requirements</a>
       <a href="#shippers">Shippers</a>
       <a href="#resources">Resources</a>
@@ -490,6 +525,7 @@ h2.words-in .wrd > span { transform: none; }
       <a class="link" href="#pay">Pay</a>
       <a class="link" href="#calculator">Pay calculator</a>
       <a class="link" href="#benefits">Why Surxon</a>
+      <a class="link" href="#about">About Surxon</a>
       <a class="link" href="#requirements">Requirements</a>
       <a class="link" href="#resources">Driver resources</a>
       <a class="link" href="#faq">FAQ</a>
@@ -681,6 +717,50 @@ h2.words-in .wrd > span { transform: none; }
       <g class="wheel"><circle cx="234" cy="78" r="12" fill="#1c2633"/><circle cx="234" cy="78" r="5" fill="#c9d2dc"/><path d="M234 68 V88 M224 78 H244" stroke="#5d6b7c" stroke-width="2"/></g>
     </svg>
   </div>
+
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="about-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="about-head">
+        <p class="kicker">About Surxon LLC</p>
+        <h2 id="about-title">A real carrier. <span class="hl">Real miles.</span></h2>
+        <p>A Pittsburgh-area carrier hauling dry van freight coast to coast since 2024, with a dispatch team that knows every driver by name.</p>
+      </div>
+      <div class="about-stats">
+        <div class="as-card as-hero"><b data-to="1.8" data-dec="1" data-pre="" data-suf="M+">1.8M+</b><span>Miles driven in 2026</span><small>Reported to FMCSA</small></div>
+        <div class="as-card"><b data-to="48" data-dec="0" data-suf="">48</b><span>States covered</span></div>
+        <div class="as-card"><b data-to="2024" data-dec="0" data-suf="" data-plain="1">2024</b><span>On the road since</span></div>
+        <div class="as-card"><b data-to="24" data-dec="0" data-suf="/7">24/7</b><span>Dispatch support</span></div>
+      </div>
+      <div class="about-cards">
+        <div class="ab-card ab-verify">
+          <div class="ab-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg></div>
+          <div>
+            <p class="ab-k">Licensed &amp; active</p>
+            <p class="ab-ids"><span>USDOT <b>4200454</b></span><span>MC <b>1620400</b></span></p>
+            <a class="ab-link" href="https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&amp;query_type=queryCarrierSnapshot&amp;query_param=USDOT&amp;query_string=4200454" target="_blank" rel="noopener">Verify on FMCSA →</a>
+          </div>
+        </div>
+        <div class="ab-card">
+          <div class="ab-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div>
+            <p class="ab-k">Headquarters</p>
+            <p class="ab-v">Bridgeville, PA</p>
+            <p class="ab-s">Pittsburgh area · runs all 48 states</p>
+          </div>
+        </div>
+        <div class="ab-card">
+          <div class="ab-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div>
+            <p class="ab-k">Talk to us</p>
+            <p class="ab-v">(412) 228-0152</p>
+            <p class="ab-s">surxonllc@gmail.com</p>
+          </div>
+        </div>
+      </div>
+      <p class="about-promise">“You’re a driver here, not a truck number.”</p>
+    </div>
+  </section>
 
   <section id="requirements" class="band" aria-labelledby="req-title">
     <img class="bg" src="images/highway-dry-vans.jpg" alt="Dry van trucks on a mountain highway">
@@ -1103,6 +1183,18 @@ const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxfav-PUwmQFhK06h
     document.querySelectorAll(".benefit, .article").forEach((c) => { c.classList.add("spot");
       c.addEventListener("mousemove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--sx", (e.clientX - r.left) + "px"); c.style.setProperty("--sy", (e.clientY - r.top) + "px"); }); });
   }
+
+  // about counters
+  (() => {
+    const els = document.querySelectorAll(".about [data-to]"); if (!els.length || !("IntersectionObserver" in window)) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const fmt = (el, v) => { const d = Number(el.dataset.dec || 0); const n = el.dataset.plain ? String(Math.round(v)) : (d ? v.toFixed(d) : Math.round(v).toLocaleString("en-US")); el.textContent = (el.dataset.pre || "") + n + (el.dataset.suf || ""); };
+    const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (!en.isIntersecting) return; io.unobserve(en.target);
+      const el = en.target, to = Number(el.dataset.to), from = el.dataset.plain ? to - 6 : 0, t0 = performance.now();
+      const step = (t) => { const k = Math.min(1, (t - t0) / 1600), e = 1 - Math.pow(1 - k, 3); fmt(el, from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step); }), { threshold: 0.5 });
+    els.forEach((el) => { fmt(el, el.dataset.plain ? Number(el.dataset.to) - 6 : 0); io.observe(el); });
+  })();
 
   // pay calculator
   (() => {
