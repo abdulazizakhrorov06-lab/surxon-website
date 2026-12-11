@@ -402,13 +402,57 @@ h2.words-in .wrd > span { transform: none; }
 .cc-kicker { color: #9fd3f7 !important; font-weight: 700; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; margin: 0; }
 .cc-num { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 6vw, 2.1rem); color: #fff !important; margin: 2px 0 4px; letter-spacing: .01em; }
 .cc-note { color: rgba(255,255,255,.8) !important; font-size: .95rem; margin: 0 0 12px; }
-.btn-navy { background: #fff; color: var(--navy); }
-.btn-navy:hover { background: #e8f2fb; }
+.callcard .cc-save { background: #fff; color: var(--navy); border-color: #fff; }
+.callcard .cc-save:hover { background: #e8f2fb; }
 @keyframes ccshake { 0%, 60%, 100% { transform: rotate(0); } 64% { transform: rotate(-4deg); } 68% { transform: rotate(4deg); } 72% { transform: rotate(-4deg); } 76% { transform: rotate(4deg); } 80% { transform: rotate(0); } }
 @keyframes ccring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
 @keyframes ccpulse { 50% { transform: scale(1.18); box-shadow: 0 0 0 6px rgba(48,164,108,.3); } }
 @media (max-width: 560px) { .callcard { grid-template-columns: 1fr; justify-items: center; text-align: center; } .cc-save { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .cc-phone, .cc-avatar::before, .cc-avatar::after, .cc-btns .yes { animation: none !important; } }
+/* ---------- pay calculator ---------- */
+.calc-sec { background: linear-gradient(180deg, var(--tint), #fff); }
+.calc { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: stretch; margin-top: 8px; }
+.calc-in, .calc-out { border-radius: 16px; padding: clamp(20px, 3vw, 32px); min-width: 0; }
+.calc-in { background: #fff; border: 1px solid var(--line); display: grid; gap: 22px; align-content: start; }
+.calc-out { background: linear-gradient(150deg, #0d2240, #18406d); color: #fff; display: grid; gap: 14px; align-content: start; position: relative; overflow: hidden; }
+.calc-out::after { content: ""; position: absolute; width: 320px; height: 320px; right: -110px; top: -110px; border-radius: 50%; border: 26px solid rgba(47,154,224,.18); pointer-events: none; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--tint); border-radius: 12px; padding: 5px; gap: 5px; }
+.seg button { border: 0; background: transparent; padding: 14px 10px; border-radius: 9px; font: 700 1.05rem var(--font-display); color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
+.seg.small button { font-size: .9rem; padding: 11px 8px; }
+.seg button.on { background: var(--navy); color: #fff; box-shadow: 0 6px 16px rgba(13,34,64,.25); }
+.calc-row { display: grid; gap: 10px; }
+.calc-lbl { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; color: var(--ink); }
+.calc-lbl b { color: var(--blue); font-family: var(--font-display); }
+.calc-in input[type=range] { width: 100%; accent-color: var(--red); height: 28px; }
+.calc-scale { display: flex; justify-content: space-between; color: var(--muted); font-size: .85rem; }
+.calc-who { color: #9fd3f7; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; margin: 0; }
+.calc-big span, .calc-two span { display: block; color: rgba(255,255,255,.7); font-size: .9rem; }
+.calc-big b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 8vw, 3.8rem); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.calc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.15); }
+.calc-two b { font-family: var(--font-display); font-size: clamp(1.3rem, 4vw, 1.7rem); font-variant-numeric: tabular-nums; }
+.calc-how { color: rgba(255,255,255,.75); margin: 0; font-size: .95rem; }
+.calc-apply { justify-self: start; position: relative; z-index: 1; }
+.calc-note { color: rgba(255,255,255,.55); font-size: .8rem; margin: 0; }
+@media (max-width: 860px) { .calc { grid-template-columns: 1fr; } .calc-apply { justify-self: stretch; } }
+/* ---------- first week road ---------- */
+.fw { position: relative; margin-top: 10px; }
+.fw-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.fw-steps li { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; display: grid; gap: 6px; align-content: start; opacity: .35; transform: translateY(10px); transition: opacity .5s, transform .5s, box-shadow .5s, border-color .5s; }
+.fw-steps li.lit { opacity: 1; transform: none; box-shadow: 0 10px 24px rgba(13,34,64,.10); border-color: transparent; }
+.fw-steps b { font-family: var(--font-display); color: var(--navy); font-size: 1.05rem; }
+.fw-steps p { color: var(--muted); font-size: .92rem; margin: 0; }
+.fw-ico { font-size: 1.6rem; }
+.fw-line { position: relative; height: 6px; border-radius: 3px; background: #dbe4ee; margin: 0 4% 28px; }
+.fw-line i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--rp, 0) * 100%); border-radius: 3px; background: linear-gradient(90deg, var(--blue), var(--red)); transition: width .6s ease; }
+.fw-truck { position: absolute; top: -20px; left: calc(var(--rp, 0) * 100%); transform: translateX(-50%); transition: left .6s ease; filter: drop-shadow(0 4px 6px rgba(0,0,0,.2)); }
+@media (max-width: 1000px) {
+  .fw { padding-left: 34px; }
+  .fw-steps { grid-template-columns: 1fr; gap: 12px; }
+  .fw-line { position: absolute; left: 10px; top: 0; bottom: 0; width: 6px; height: auto; margin: 0; }
+  .fw-line i { width: 100%; height: calc(var(--rp, 0) * 100%); bottom: auto; }
+  .fw-truck { left: 3px; top: calc(var(--rp, 0) * 100%); transform: translate(-50%, -50%) rotate(90deg); transition: top .6s ease; }
+}
+@media (prefers-reduced-motion: reduce) { .fw-steps li { opacity: 1; transform: none; } }
 .mobile-apply { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(13,34,64,.08); padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); gap: 10px; }
 .mobile-apply .btn { flex: 1; }
 @media (max-width: 560px) { .mobile-apply { display: flex; } .legal { padding-bottom: 92px; } }
@@ -427,6 +471,7 @@ h2.words-in .wrd > span { transform: none; }
     <a class="brand" href="#top" aria-label="Surxon LLC home"><svg class="logo" viewBox="-130 -112 260 224" role="img" aria-label="Surxon LLC"><defs><mask id="cH" maskUnits="userSpaceOnUse" x="-130" y="-112" width="260" height="224"><rect x="-130" y="-112" width="260" height="224" fill="#fff"/><rect x="-130" y="-27" width="260" height="54" fill="#000"/></mask><mask id="bH" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200"><circle r="100" fill="#fff"/><circle cx="10.3" r="95.3" fill="#000"/></mask><mask id="dH" maskUnits="userSpaceOnUse" x="-78" y="-78" width="156" height="156"><circle r="78" fill="#fff"/><circle cx="-7.45" r="74.45" fill="#000"/></mask></defs><g mask="url(#cH)"><g class="arc-b" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".6s" begin="0.15s" fill="freeze"/><animateTransform class="arc-intro" attributeName="transform" type="rotate" values="-220;0" dur="1.5s" begin="0.15s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".16 .84 .24 1"/><animateTransform class="arc-spin" attributeName="transform" type="rotate" values="0;360" dur="1s" begin="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .2 1" additive="sum"/><g transform="rotate(-14)"><rect x="-100" y="-100" width="200" height="200" fill="#2f9ae0" mask="url(#bH)"/></g></g><g class="arc-d" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".6s" begin="0.15s" fill="freeze"/><animateTransform class="arc-intro" attributeName="transform" type="rotate" values="200;0" dur="1.5s" begin="0.15s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".16 .84 .24 1"/><animateTransform class="arc-spin" attributeName="transform" type="rotate" values="0;-360" dur="1s" begin="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .2 1" additive="sum"/><g transform="rotate(8)"><rect x="-78" y="-78" width="156" height="156" fill="#3a3a3f" mask="url(#dH)"/></g></g></g><text x="0" y="14" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="39" textLength="246" lengthAdjust="spacingAndGlyphs" fill="#111111">SURXON LLC</text></svg></a>
     <nav class="nav" aria-label="Main">
       <a href="#pay">Pay</a>
+        <a href="#calculator">Calculator</a>
       <a href="#benefits">Why Surxon</a>
       <a href="#requirements">Requirements</a>
       <a href="#shippers">Shippers</a>
@@ -443,6 +488,7 @@ h2.words-in .wrd > span { transform: none; }
   <nav class="mnav" id="mnav" aria-label="Menu">
     <div class="wrap">
       <a class="link" href="#pay">Pay</a>
+      <a class="link" href="#calculator">Pay calculator</a>
       <a class="link" href="#benefits">Why Surxon</a>
       <a class="link" href="#requirements">Requirements</a>
       <a class="link" href="#resources">Driver resources</a>
@@ -516,6 +562,56 @@ h2.words-in .wrd > span { transform: none; }
       <span>OTR DRY VAN</span><span>48 STATES</span><span>PAID EVERY WEEK</span><span>24/7 DISPATCH</span><span>AMAZON RELAY FREIGHT</span><span>FREIGHTLINER &amp; VOLVO</span><span>TEAM MATCHING</span><span>CLASS A CDL · 2+ YEARS</span>
       <span>OTR DRY VAN</span><span>48 STATES</span><span>PAID EVERY WEEK</span><span>24/7 DISPATCH</span><span>AMAZON RELAY FREIGHT</span><span>FREIGHTLINER &amp; VOLVO</span><span>TEAM MATCHING</span><span>CLASS A CDL · 2+ YEARS</span>
     </div></div>
+  </section>
+
+  <section id="calculator" class="section calc-sec" aria-labelledby="calc-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Pay calculator</p>
+        <h2 id="calc-title">How much will you make?</h2>
+        <p>Pick your job and pay option, then slide your miles. See your money per week, month and year.</p>
+      </div>
+      <div class="calc">
+        <div class="calc-in">
+          <div class="seg" role="radiogroup" aria-label="Job type">
+            <button type="button" class="on" data-job="solo" role="radio" aria-checked="true">Solo</button>
+            <button type="button" data-job="team" role="radio" aria-checked="false">Team</button>
+          </div>
+          <div class="calc-row">
+            <span class="calc-lbl">Pay option</span>
+            <div class="seg small" id="calcPay" role="radiogroup" aria-label="Pay option"></div>
+          </div>
+          <div class="calc-row" id="calcMilesRow">
+            <label class="calc-lbl" for="calcMiles"><span id="calcMilesLbl">Miles per week</span> <b id="calcMilesOut">3,500</b></label>
+            <input type="range" id="calcMiles" min="2500" max="4500" step="100" value="3500">
+            <div class="calc-scale"><span id="calcMin">2,500</span><span id="calcMax">4,500+</span></div>
+          </div>
+          <div class="calc-row" id="calcRateRow" hidden>
+            <label class="calc-lbl" for="calcRate">Average load rate <b id="calcRateOut">$2.00/mi</b></label>
+            <input type="range" id="calcRate" min="1.5" max="3" step="0.05" value="2">
+            <div class="calc-scale"><span>$1.50</span><span>$3.00</span></div>
+          </div>
+          <div class="calc-row" id="calcFixRow" hidden>
+            <span class="calc-lbl">Fixed weekly pay per driver</span>
+            <div class="seg small" id="calcFix" role="radiogroup" aria-label="Fixed pay">
+              <button type="button" class="on" data-fix="3000" role="radio" aria-checked="true">$3,000</button>
+              <button type="button" data-fix="3200" role="radio" aria-checked="false">$3,200</button>
+            </div>
+          </div>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <p class="calc-who" id="calcWho">Your pay as a solo driver</p>
+          <div class="calc-big"><span>Per week</span><b id="calcWeek">$2,975</b></div>
+          <div class="calc-two">
+            <div><span>Per month</span><b id="calcMonth">$12,882</b></div>
+            <div><span>Per year</span><b id="calcYear">$154,700</b></div>
+          </div>
+          <p class="calc-how" id="calcHow">3,500 miles × $0.85</p>
+          <a class="btn btn-red calc-apply" href="#apply" id="calcApply">Apply for solo</a>
+          <p class="calc-note">Estimate only. Real miles and load rates change week to week. Pay is weekly, 1099.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="benefits" class="section has-mark" aria-labelledby="benefits-title">
@@ -605,19 +701,21 @@ h2.words-in .wrd > span { transform: none; }
 
   <section class="section tint" aria-labelledby="how-title">
     <div class="wrap">
-      <div class="split">
-        <figure class="photo"><img src="images/surxon-truck.jpg" alt="Grey Freightliner Cascadia parked at a truck stop"></figure>
-        <div>
-          <div class="head" style="margin-bottom:28px">
-            <p class="kicker">How hiring works</p>
-            <h2 id="how-title">From application to dispatch</h2>
-          </div>
-          <ol class="steps">
-            <li><div><h3>Apply online</h3><p>The form takes about 1 minute. No resume needed.</p></div></li>
-            <li><div><h3>Talk to a recruiter</h3><p>We call you back, usually within one business day, to go over your experience, pay and home time.</p></div></li>
-            <li><div><h3>Get dispatched</h3><p>Choose your pay option, finish onboarding, and roll. Team without a partner? We match you first.</p></div></li>
-          </ol>
-        </div>
+      <div class="head">
+        <p class="kicker">How hiring works</p>
+        <h2 id="how-title">Your first week at Surxon</h2>
+        <p>No resume and no long wait. Here is the road from applying to your first weekly pay.</p>
+      </div>
+      <div class="fw" id="road">
+        <div class="fw-line" aria-hidden="true"><i></i><span class="fw-truck"><svg viewBox="0 0 40 24" width="40" height="24"><rect x="1" y="3" width="24" height="14" rx="2" fill="#fff" stroke="#0d2240" stroke-width="2"/><path d="M25 7h7l5 5v5H25z" fill="#d7262e" stroke="#0d2240" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="19" r="3" fill="#0d2240"/><circle cx="31" cy="19" r="3" fill="#0d2240"/></svg></span></div>
+        <ol class="fw-steps">
+          <li><span class="fw-ico">📝</span><b>Apply</b><p>1-minute form on this page. No resume needed.</p></li>
+          <li><span class="fw-ico">📞</span><b>Recruiter call</b><p>We text or call you at the time you picked to go over pay, miles and home time.</p></li>
+          <li><span class="fw-ico">📄</span><b>Send documents</b><p>CDL, medical card and the usual checks: MVR, background and pre-hire drug test.</p></li>
+          <li><span class="fw-ico">🚛</span><b>Meet your truck</b><p>Get your Freightliner or Volvo and meet your dispatcher. Team? We match your partner.</p></li>
+          <li><span class="fw-ico">🛣️</span><b>First load</b><p>Dispatch sends your first load. Help is one call away, 24/7.</p></li>
+          <li><span class="fw-ico">💵</span><b>First weekly pay</b><p>Your settlement shows every load, line by line. Then it repeats every week.</p></li>
+        </ol>
       </div>
       <div class="facts-row" aria-label="Surxon at a glance">
         <div><b>48 states</b><span>OTR coverage</span></div>
@@ -733,7 +831,7 @@ h2.words-in .wrd > span { transform: none; }
               <p class="cc-kicker">Save our number so you know it's us</p>
               <p class="cc-num">(412) 228-0152</p>
               <p class="cc-note">We call or text from this number only. Please pick up. Your job offer is waiting.</p>
-              <a class="btn btn-navy cc-save" href="#" download="Surxon-Recruiting.vcf">Save to contacts</a>
+              <a class="btn cc-save" href="#" download="Surxon-Recruiting.vcf">Save to contacts</a>
             </div>
           </div>
         </div>
@@ -1005,6 +1103,61 @@ const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxfav-PUwmQFhK06h
     document.querySelectorAll(".benefit, .article").forEach((c) => { c.classList.add("spot");
       c.addEventListener("mousemove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--sx", (e.clientX - r.left) + "px"); c.style.setProperty("--sy", (e.clientY - r.top) + "px"); }); });
   }
+
+  // pay calculator
+  (() => {
+    const root = document.getElementById("calculator"); if (!root) return;
+    const $ = (id) => document.getElementById(id);
+    const PAY = { solo: [["mile", "$0.85 / mile"], ["pct", "32% of gross"]], team: [["mile", "$1.10 / mile"], ["fixed", "Fixed weekly"]] };
+    const st = { job: "solo", pay: "mile", miles: { solo: 3500, team: 5500 }, rate: 2, fix: 3000 };
+    const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
+    const shown = { w: 0, m: 0, y: 0 }; let raf;
+    const animate = (to) => { cancelAnimationFrame(raf); const from = { ...shown }, t0 = performance.now();
+      const step = (t) => { const k = Math.min(1, (t - t0) / 550), e = 1 - Math.pow(1 - k, 3);
+        ["w", "m", "y"].forEach((x) => shown[x] = from[x] + (to[x] - from[x]) * e);
+        $("calcWeek").textContent = money(shown.w); $("calcMonth").textContent = money(shown.m); $("calcYear").textContent = money(shown.y);
+        if (k < 1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step); };
+    const drawPay = () => { $("calcPay").innerHTML = ""; PAY[st.job].forEach(([k, label]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.pay = k; b.textContent = label; b.setAttribute("role", "radio");
+      const on = k === st.pay; b.className = on ? "on" : ""; b.setAttribute("aria-checked", on); b.onclick = () => { st.pay = k; drawPay(); calc(); }; $("calcPay").append(b); }); };
+    const calc = () => {
+      const team = st.job === "team", mi = st.miles[st.job], slider = $("calcMiles");
+      slider.min = team ? 4500 : 2500; slider.max = team ? 6500 : 4500; slider.value = mi;
+      $("calcMin").textContent = (team ? 4500 : 2500).toLocaleString("en-US"); $("calcMax").textContent = (team ? 6500 : 4500).toLocaleString("en-US") + "+";
+      $("calcMilesLbl").textContent = team ? "Truck miles per week" : "Miles per week"; $("calcMilesOut").textContent = mi.toLocaleString("en-US");
+      $("calcMilesRow").hidden = st.pay === "fixed"; $("calcRateRow").hidden = st.pay !== "pct"; $("calcFixRow").hidden = st.pay !== "fixed";
+      $("calcRateOut").textContent = "$" + st.rate.toFixed(2) + "/mi";
+      let w, how;
+      if (st.pay === "mile" && !team) { w = mi * 0.85; how = mi.toLocaleString("en-US") + " miles × $0.85"; }
+      else if (st.pay === "pct") { w = mi * st.rate * 0.32; how = "32% of " + money(mi * st.rate) + " gross (" + mi.toLocaleString("en-US") + " mi × $" + st.rate.toFixed(2) + ")"; }
+      else if (st.pay === "mile" && team) { w = mi * 1.10 / 2; how = mi.toLocaleString("en-US") + " truck miles × $1.10 = " + money(mi * 1.1) + ", split by 2 drivers"; }
+      else { w = st.fix; how = "Fixed " + money(st.fix) + " per driver, every week"; }
+      $("calcWho").textContent = team ? "Your pay per driver (team)" : "Your pay as a solo driver";
+      $("calcHow").textContent = how; $("calcApply").textContent = team ? "Apply for team" : "Apply for solo";
+      animate({ w, m: w * 52 / 12, y: w * 52 });
+    };
+    root.querySelectorAll("[data-job]").forEach((b) => b.onclick = () => { st.job = b.dataset.job; st.pay = "mile";
+      root.querySelectorAll("[data-job]").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); }); drawPay(); calc(); });
+    $("calcMiles").oninput = (e) => { st.miles[st.job] = Number(e.target.value); calc(); };
+    $("calcRate").oninput = (e) => { st.rate = Number(e.target.value); calc(); };
+    root.querySelectorAll("[data-fix]").forEach((b) => b.onclick = () => { st.fix = Number(b.dataset.fix);
+      root.querySelectorAll("[data-fix]").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); }); calc(); });
+    $("calcApply").addEventListener("click", () => { const r = document.getElementById(st.job === "team" ? "a-pos-t" : "a-pos-s"); if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); } });
+    drawPay(); calc();
+  })();
+
+  // first-week road
+  (() => {
+    const road = document.getElementById("road"); if (!road) return;
+    const items = [...road.querySelectorAll(".fw-steps li")];
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { road.style.setProperty("--rp", 1); items.forEach((li) => li.classList.add("lit")); return; }
+    let tk = false;
+    const upd = () => { tk = false; const r = road.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.max(0, Math.min(1, (vh * 0.75 - r.top) / (r.height + vh * 0.15)));
+      road.style.setProperty("--rp", p.toFixed(3));
+      const n = Math.ceil(p * items.length + 0.001); items.forEach((li, i) => li.classList.toggle("lit", i < n)); };
+    addEventListener("scroll", () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+  })();
 
   // save-to-contacts vCard
   document.querySelectorAll(".cc-save").forEach((a) => {
