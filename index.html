@@ -1389,5 +1389,23 @@ const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxfav-PUwmQFhK06h
   });
 })();
 </script>
+<!--Start of Tawk.to Script (live chat)-->
+<script type="text/javascript">
+var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+// keep the bubble above the phone Call / Apply bar
+var tawkNarrow = window.innerWidth <= 560;
+Tawk_API.customStyle = { zIndex: 1000, visibility: {
+  desktop: { position: 'br', xOffset: tawkNarrow ? 14 : 24, yOffset: tawkNarrow ? 92 : 24 },
+  mobile:  { position: 'br', xOffset: 14, yOffset: 92 } } };
+// count chats as leads in Facebook
+Tawk_API.onChatStarted = function () { try { if (window.fbq) fbq('track', 'Contact', { content_name: 'Website live chat' }); } catch (e) {} };
+Tawk_API.onOfflineSubmit = function () { try { if (window.fbq) fbq('track', 'Lead', { content_name: 'Chat offline form' }); } catch (e) {} };
+(function () {
+  var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+  s1.async = true; s1.src = 'https://embed.tawk.to/6b1b70fa46beb443b520b20c/default';
+  s1.charset = 'UTF-8'; s1.setAttribute('crossorigin', '*'); s0.parentNode.insertBefore(s1, s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
 </body>
 </html>
